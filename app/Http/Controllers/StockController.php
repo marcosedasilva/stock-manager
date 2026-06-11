@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInMovementRequest;
 use App\Http\Requests\StoreOutMovementRequest;
+use App\Http\Requests\UpdateItemRequest;
 use App\Models\Item;
 use App\Models\StockMovement;
 use App\Services\StockService;
@@ -30,17 +31,29 @@ class StockController extends Controller
 
         return view('stock.in', compact('items'));
     }
+    
+    public function editItem(Item $item)
+    {
+        return view('stock.edit', compact('item'));
+    }
+
+    public function updateItem(UpdateItemRequest $request, Item $item)
+    {
+        $item->update($request->validated());
+
+        return redirect()->route('stock.index')->with('success', 'Cadastro do item atualizado com sucesso!');
+    }
 
     public function storeIn(StoreInMovementRequest $request)
     {
         $userId = auth()->id();
 
         if ($request->item_option === 'new') {
-            $itemData = $request->only(['name', 'brand', 'unit', 'location']);
+            $itemData = $request->only(['name', 'brand', 'unit', 'location', 'description']);
             $this->stockService->createItemWithInitialStock(
                 $itemData,
                 $request->quantity,
-                $request->description,
+                $request->justification,
                 $userId
             );
         } else {
@@ -49,7 +62,7 @@ class StockController extends Controller
                 $item,
                 'in',
                 $request->quantity,
-                $request->description,
+                $request->justification,
                 $userId
             );
         }
@@ -72,7 +85,7 @@ class StockController extends Controller
                 $item,
                 'out',
                 $request->quantity,
-                $request->description,
+                $request->justification,
                 auth()->id()
             );
         } catch (InsufficientStockException $e) {

@@ -33,6 +33,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     
+    Route::get('/stock/items/{item}/edit', [StockController::class, 'editItem'])->name('stock.item.edit');
+    Route::put('/stock/items/{item}', [StockController::class, 'updateItem'])->name('stock.item.update');
+    
     Route::get('/stock/export-csv', [StockController::class, 'exportCsv'])->name('stock.export.csv');
 });
 

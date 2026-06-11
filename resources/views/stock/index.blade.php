@@ -43,6 +43,7 @@
                                         <div>
                                             <h3 class="font-bold text-gray-900 text-base">{{ $item->name }}</h3>
                                             <p class="text-xs text-gray-500">{{ $item->brand }} -  {{ $item->unit }}</p>
+                                            <p class="text-xs italic text-gray-500">{{ $item->description }}</p>
                                         </div>
                                         <span class="px-2.5 py-1 rounded-md text-xs font-bold {{ $item->current_quantity > 0 ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800' }}">
                                             Saldo: {{ $item->current_quantity == intval($item->current_quantity) ? intval($item->current_quantity) : number_format($item->current_quantity, 2, ',', '.') }}
@@ -51,6 +52,9 @@
                                     <div class="flex justify-between text-xs text-gray-500 pt-2 border-t border-gray-100">
                                         <div>Loc: <strong>{{ $item->location ?? 'N/I' }}</strong></div>
                                         <div>Att: {{ $item->updated_at->format('d/m H:i') }}</div>
+                                        <a href="{{ route('stock.item.edit', $item->id) }}" class="font-bold text-indigo-600 hover:text-indigo-800 px-2 py-1 bg-indigo-50 rounded">
+                                            Editar
+                                        </a>
                                     </div>
                                 </div>
                             @endforeach
@@ -66,6 +70,7 @@
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Embalagem / Medida</th>
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Localização</th>
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Última Atualização</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
@@ -73,7 +78,8 @@
                                         <tr class="hover:bg-gray-50">
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <div class="font-semibold text-gray-900">{{ $item->name }}</div>
-                                                <div class="text-xs text-gray-500">{{ $item->brand ?? 'Sem Marca' }}</div>
+                                                <div class="text-xs text-gray-500">{{ $item->brand }} - {{ $item->unit }}</div>
+                                                <div class="text-xs italic text-gray-500">{{ $item->description }}</div>
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="px-2.5 py-1 rounded-full text-sm font-semibold {{ $item->current_quantity > 0 ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800' }}">
@@ -88,6 +94,11 @@
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                 {{ $item->updated_at->format('d/m/Y H:i') }}
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <a href="{{ route('stock.item.edit', $item->id) }}" class="text-indigo-600 hover:text-indigo-900 font-bold">
+                                                    Editar
+                                                </a>
                                             </td>
                                         </tr>
                                     @endforeach

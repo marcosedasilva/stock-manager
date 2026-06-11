@@ -29,7 +29,7 @@
                             <option value="">-- Selecione o item --</option>
                             @foreach($items as $item)
                                 <option value="{{ $item->id }}" {{ old('item_id') == $item->id ? 'selected' : '' }}>
-                                    {{ $item->name }} {{ $item->brand ? "({$item->brand})" : '' }} [Disponível: {{ $item->current_quantity == intval($item->current_quantity) ? intval($item->current_quantity) : number_format($item->current_quantity, 2, ',', '.') }} {{ $item->unit }}]
+                                    {{ $item->name }} {{ $item->brand ? "({$item->brand})" : '' }} {{ $item->description ? " - {$item->description}" : '' }} [Disponível: {{ $item->current_quantity == intval($item->current_quantity) ? intval($item->current_quantity) : number_format($item->current_quantity, 2, ',', '.') }} - {{ $item->unit }}]
                                 </option>
                             @endforeach
                         </select>
@@ -41,8 +41,8 @@
                     </div>
 
                     <div class="space-y-1">
-                        <label for="description" class="block font-medium text-sm text-gray-700">Descrição / Motivo da Saída *</label>
-                        <textarea name="description" id="description" rows="3" class="w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm" required>{{ old('description') }}</textarea>
+                        <label for="justification" class="block font-medium text-sm text-gray-700">Descrição / Motivo da Saída *</label>
+                        <textarea name="justification" id="justification" rows="3" class="w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm" required>{{ old('justification') }}</textarea>
                     </div>
 
                     <div class="pt-2">
